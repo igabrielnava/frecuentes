@@ -1,0 +1,89 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.2.2'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'maven-publish'
+}
+
+group = 'com.example'
+version = '0.0.1'
+description = 'Demo project for Spring Boot'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+publishing {
+	publications {
+		mavenJava(MavenPublication) {
+			from components.java
+			groupId = 'com.example'
+			artifactId = 'frecuentes'
+			version = '0.0.1'
+			artifact("$buildDir/libs/frecuentes-0.0.1.jar")
+		}
+	}
+
+repositories {
+	maven {
+		name = "Artifactory"
+		url = uri("http://localhost:8081/artifactory/example-repo-local")
+		allowInsecureProtocol = true
+		credentials {
+			username = project.findProperty("artifactory_user") ?: "admin"
+			password = project.findProperty("artifactory_password") ?: "password"
+		}
+	}
+}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:2023.0.1"
+    }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+    // Spring Boot JPA
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Oracle JDBC Driver
+    implementation 'com.oracle.database.jdbc:ojdbc8:21.9.0.0'
+    
+    // JWT
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+//
+    // Para encriptar passwords / validación
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    
+    // Spring Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    
+    implementation 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j'
+    
+    
+    
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
