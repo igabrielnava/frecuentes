@@ -13,7 +13,7 @@ public class CircuitBreakerServiceImpl implements CircuitBreakerService{
 	@CircuitBreaker(name="miServicio", fallbackMethod = "fallback")
 	public String llamadaServicioExterno() {
 		if(false) {
-			throw new RuntimeException("Erro en servicio externo");
+			throw new RuntimeException("Error en servicio externo");
 		}
 		return "Respuesta Correcta";
 	}

@@ -24,6 +24,9 @@ public class SecurityConfig {
 			.authorizeHttpRequests()
 			.requestMatchers("/auth/**").permitAll()
 			.requestMatchers("/logout/**").permitAll()
+			.requestMatchers("/graphql/**").permitAll()
+			.requestMatchers("/actuator/**").permitAll()
+			.requestMatchers("/graphiql/**").permitAll()
 			.anyRequest().authenticated()
 			.and()
 			.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);

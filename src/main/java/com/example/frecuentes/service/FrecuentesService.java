@@ -16,11 +16,13 @@ public interface FrecuentesService {
 	
 	public FrecuentesResponse consultar(SolicitudFrecuentesConsultar request);
 	
-	default public FrecuentesResponse editar(SolicitudFrecuentesEditar request) {
-		return null;}
+	default FrecuentesResponse editar(SolicitudFrecuentesEditar request) {
+		return null;
+	}
 	
-	default public FrecuentesResponse editar(SolicitudOracleFrecuentesEditar request) {
-		return null;}
+	default FrecuentesResponse editar(SolicitudOracleFrecuentesEditar request) {
+		return null;
+	}
 	
 	public FrecuentesResponse eliminar(SolicitudFrecuentesEliminar request);
 	
